@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebOS</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="login-page" class="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <h1 class="login-title">WebOS</h1>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <input type="text" id="username" placeholder="用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="密码" required>
+                    </div>
+                    <button type="submit" class="login-button">登录</button>
+                    <div id="login-error" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 桌面页面 -->
+    <div id="desktop-page" class="desktop-page hidden">
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span id="time-display"></span>
+            </div>
+            <div class="status-right">
+                <span id="date-display"></span>
+            </div>
+        </div>
+
+        <!-- 桌面背景 -->
+        <div class="desktop-background" id="desktop-background">
+            <!-- 应用图标容器 -->
+            <div class="desktop-icons" id="desktop-icons"></div>
+        </div>
+
+        <!-- 工具坞 -->
+        <div class="dock">
+            <div class="dock-items" id="dock-items">
+                <div class="dock-item" data-app="settings" title="设置">
+                    <div class="dock-icon">⚙️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 桌面右键菜单 -->
+        <div id="context-menu" class="context-menu hidden">
+            <div class="menu-item" data-action="new-app">新建应用</div>
+            <div class="menu-item" data-action="organize">整理图标</div>
+            <div class="menu-item" data-action="wallpaper">更换壁纸</div>
+        </div>
+
+        <!-- 应用右键菜单 -->
+        <div id="app-context-menu" class="context-menu hidden">
+            <div class="menu-item" data-action="rename-app">重命名</div>
+            <div class="menu-item" data-action="delete-app">删除</div>
+        </div>
+    </div>
+
+    <!-- 应用窗口容器 -->
+    <div id="windows-container"></div>
+
+    <!-- 重命名应用对话框 -->
+    <div id="rename-app-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>重命名应用</h2>
+                <button class="modal-close" id="close-rename-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="rename-app-form">
+                    <div class="form-group">
+                        <label>应用名称</label>
+                        <input type="text" id="rename-app-name" required>
+                    </div>
+                    <button type="submit" class="submit-button">保存</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新建应用对话框 -->
+    <div id="new-app-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>新建应用</h2>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-app-form">
+                    <div class="form-group">
+                        <label>应用名称</label>
+                        <input type="text" id="app-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>应用类型</label>
+                        <select id="app-category" required>
+                            <option value="builtin">内置应用</option>
+                            <option value="iframe">网页应用</option>
+                            <option value="code">代码应用</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="builtin-select-group">
+                        <label>选择内置应用</label>
+                        <select id="builtin-app">
+                            <option value="clock">时钟</option>
+                            <option value="calendar">日历</option>
+                            <option value="calculator">计算器</option>
+                            <option value="settings">设置</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="iframe-url-group">
+                        <label>网页URL</label>
+                        <input type="url" id="iframe-url" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group hidden" id="iframe-icon-group">
+                        <label>选择图标</label>
+                        <div class="icon-selector" id="icon-selector">
+                            <div class="icon-option" data-icon="🌐" title="网页">🌐</div>
+                            <div class="icon-option" data-icon="🔗" title="链接">🔗</div>
+                            <div class="icon-option" data-icon="📱" title="应用">📱</div>
+                            <div class="icon-option" data-icon="💻" title="电脑">💻</div>
+                            <div class="icon-option" data-icon="🎮" title="游戏">🎮</div>
+                            <div class="icon-option" data-icon="📺" title="视频">📺</div>
+                            <div class="icon-option" data-icon="🎵" title="音乐">🎵</div>
+                            <div class="icon-option" data-icon="📚" title="书籍">📚</div>
+                            <div class="icon-option" data-icon="🛒" title="购物">🛒</div>
+                            <div class="icon-option" data-icon="📧" title="邮件">📧</div>
+                            <div class="icon-option" data-icon="💬" title="聊天">💬</div>
+                            <div class="icon-option" data-icon="📊" title="数据">📊</div>
+                            <div class="icon-option" data-icon="🎨" title="设计">🎨</div>
+                            <div class="icon-option" data-icon="🔍" title="搜索">🔍</div>
+                            <div class="icon-option" data-icon="⭐" title="收藏">⭐</div>
+                        </div>
+                        <div class="icon-custom-input">
+                            <label>或输入自定义图标URL</label>
+                            <input type="text" id="app-icon-custom" placeholder="图标URL或emoji">
+                        </div>
+                    </div>
+                    <div class="form-group hidden" id="code-editor-group">
+                        <label>应用代码</label>
+                        <textarea id="app-code" rows="10" placeholder="HTML/CSS/JS代码"></textarea>
+                    </div>
+                    <div class="form-group" id="app-icon-group">
+                        <label>图标URL</label>
+                        <input type="text" id="app-icon" placeholder="图标URL或emoji">
+                    </div>
+                    <button type="submit" class="submit-button">创建</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+

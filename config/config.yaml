@@ -1,0 +1,12 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+database:
+  type: "sqlite"
+  dsn: "webos.db"
+
+jwt:
+  secret: "webos-secret-key-change-in-production"
+  expires: 7200 # 2 hours in seconds
+
